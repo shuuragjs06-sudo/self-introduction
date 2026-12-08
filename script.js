@@ -3,19 +3,6 @@
 // (순수 자바스크립트 부분)
 // ============================================
 window.onload = function () {
-    // ---- 9장: 조건문으로 시간대별 인사말 ----
-    const greeting = document.getElementById('greeting');
-    const hours = new Date().getHours();
-    if (hours < 6) {
-        greeting.textContent = '늦은 밤까지 방문해 주셔서 고마워요 🌙';
-    } else if (hours < 12) {
-        greeting.textContent = '좋은 아침이에요 ☀️';
-    } else if (hours < 18) {
-        greeting.textContent = '좋은 오후예요 🌤';
-    } else {
-        greeting.textContent = '편안한 저녁 보내세요 🌆';
-    }
-
     // ---- 10장: setInterval로 1초마다 시계 갱신 ----
     const clock = document.getElementById('clock');
     const pad = function (n) {
@@ -35,17 +22,6 @@ window.onload = function () {
 // $(document).ready()는 window.onload와 같은 역할
 // ============================================
 $(document).ready(function () {
-    // ---- 11장: fadeToggle()로 더 알아보기 ----
-    $('#more_button').click(function () {
-        $('#more').fadeToggle('slow');
-        // 9장: 조건에 따라 버튼 글자 바꾸기
-        if ($(this).text().indexOf('▾') >= 0) {
-            $(this).text('접기 ▴');
-        } else {
-            $(this).text('더 알아보기 ▾');
-        }
-    });
-
     // ---- 12장: 슬라이더 갤러리 ----
     const $slider = $('[data-role="slider"]');
     const $container = $slider.find('.container');

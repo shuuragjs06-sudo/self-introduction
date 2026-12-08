@@ -26,7 +26,6 @@
     <header id="header">
         <div class="wrap">
             <div class="avatar">주헌</div>
-            <p class="hello" id="greeting">안녕하세요!</p>
             <p class="lead">세상에 도움이 되는 기술을 만들고 싶습니다.</p>
         </div>
     </header>
@@ -45,28 +44,15 @@
     </nav>
 
     <main class="wrap">
-        <!-- 7장: One True 레이아웃 (#middle overflow: hidden + #left/#right float) -->
+        <!-- 3장: 목록 태그 (ul) -->
         <section id="about" class="block">
             <h2 class="section_title">소개</h2>
-            <div id="middle">
-                <div id="left">
-                    <ul class="profile">
-                        <li><span>이름</span>이주헌</li>
-                        <li><span>관심 분야</span>AI · 바이오 · 양자 컴퓨터</li>
-                        <li><span>공부 중</span>C · Python · HTML · CSS · JavaScript · jQuery</li>
-                        <li><span>목표</span>세상에 도움이 되는 기술을 만들고 싶다.</li>
-                    </ul>
-                </div>
-                <div id="right">
-                    <p>처음 <code>&lt;h1&gt;Hello World..!&lt;/h1&gt;</code>를 브라우저에 띄웠을 때가 아직도 기억나요. 코드 몇 줄로 화면에 무언가가 나타나는 게 신기했고, 그때부터 기술이 어떻게 만들어지는지 하나씩 파고들게 되었습니다.</p>
-                    <p>C와 Python으로 프로그래밍의 기초를 다지고, HTML·CSS·JavaScript로 이 페이지처럼 직접 웹을 만들어 보고 있어요. 앞으로는 AI, 바이오, 양자 컴퓨터처럼 세상을 바꿀 분야에 배운 것을 쓰고 싶습니다.</p>
-                    <button type="button" id="more_button" class="button">더 알아보기 ▾</button>
-                    <!-- 11장: fadeToggle()로 보였다 숨겼다 -->
-                    <div class="more" id="more">
-                        <p>버그를 만나면 <kbd>F12</kbd>를 눌러 [Elements] 탭과 [Console] 탭부터 확인하는 습관을 들이고 있어요. 괄호 하나 빠뜨린 <code>alert('Hello';</code> 같은 실수도 콘솔이 다 알려 주더라고요.</p>
-                    </div>
-                </div>
-            </div>
+            <ul class="profile">
+                <li><span>이름</span>이주헌</li>
+                <li><span>관심 분야</span>AI · 바이오 · 양자 컴퓨터</li>
+                <li><span>공부 중</span>C · Python · HTML · CSS · JavaScript · jQuery</li>
+                <li><span>목표</span>세상에 도움이 되는 기술을 만들고 싶다.</li>
+            </ul>
         </section>
 
         <!-- 3장: 목록 태그 (ol) -->

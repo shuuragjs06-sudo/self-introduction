@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- 8장: 반응형 웹을 위한 viewport meta 태그 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>이주헌 | 자기소개</title>
+    <!-- 2장: 외부 스타일시트는 link 태그로 불러옵니다 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 11장: CDN으로 jQuery 라이브러리 추가 -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <!-- 2장: 외부 자바스크립트는 script 태그의 src 속성으로 불러옵니다 -->
+    <script src="script.js"></script>
+</head>
+<body>
+    <!-- 7장: position: fixed로 화면 위에 고정된 바 -->
+    <div class="top_bar">
+        <div class="wrap">
+            <a href="#" class="logo">JH.</a>
+            <span id="clock" class="clock"></span>
+        </div>
+    </div>
+
+    <!-- 4장: 시맨틱 태그 header / nav / section / article / footer -->
+    <header id="header">
+        <div class="wrap">
+            <div class="avatar">주헌</div>
+            <p class="hello" id="greeting">안녕하세요!</p>
+            <h1>웹을 배우는 <strong>이주헌</strong>입니다</h1>
+            <p class="lead">HTML로 뼈대를 세우고, CSS로 옷을 입히고, 자바스크립트로 움직이게 만드는 법을 배우고 있어요.</p>
+        </div>
+    </header>
+
+    <!-- 7장: 수평 정렬 레이아웃 (자손 float + 부모 overflow: hidden) -->
+    <nav id="nav">
+        <div class="wrap">
+            <ul class="menu">
+                <li><a href="#about">소개</a></li>
+                <li><a href="#learned">배운 것</a></li>
+                <li><a href="#skills">기술</a></li>
+                <li><a href="#likes">좋아하는 것</a></li>
+                <li><a href="#guestbook">방명록</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <!-- 7장: One True 레이아웃 (#middle overflow: hidden + #left/#right float) -->
+        <section id="about" class="block">
+            <h2 class="section_title">소개</h2>
+            <div id="middle">
+                <div id="left">
+                    <ul class="profile">
+                        <li><span>이름</span>이주헌</li>
+                        <li><span>관심 분야</span>웹 프론트엔드</li>
+                        <li><span>공부 중</span>HTML · CSS · JavaScript · jQuery</li>
+                        <li><span>목표</span>직접 만든 웹 사이트 운영하기</li>
+                    </ul>
+                </div>
+                <div id="right">
+                    <p>처음 <code>&lt;h1&gt;Hello World..!&lt;/h1&gt;</code>를 브라우저에 띄웠을 때가 아직도 기억나요. 태그 몇 줄로 화면에 글자가 나타나는 게 신기했고, 그때부터 웹 페이지가 어떻게 만들어지는지 하나씩 파고들게 되었습니다.</p>
+                    <p>지금은 <b>선택자</b>로 원하는 요소를 정확히 고르고, <b>float·position·flex</b>로 레이아웃을 잡고, <b>미디어 쿼리</b>로 휴대폰에서도 보기 좋게 만드는 연습을 하고 있어요. 이 페이지도 그렇게 배운 것들로만 만들었습니다.</p>
+                    <button type="button" id="more_button" class="button">더 알아보기 ▾</button>
+                    <!-- 11장: fadeToggle()로 보였다 숨겼다 -->
+                    <div class="more" id="more">
+                        <p>버그를 만나면 <kbd>F12</kbd>를 눌러 [Elements] 탭과 [Console] 탭부터 확인하는 습관을 들이고 있어요. 괄호 하나 빠뜨린 <code>alert('Hello';</code> 같은 실수도 콘솔이 다 알려 주더라고요.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3장: 테이블 태그 (thead, tbody, colspan, rowspan) -->
+        <section id="learned" class="block">
+            <h2 class="section_title">배운 것</h2>
+            <div class="table_box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>분야</th>
+                            <th>장</th>
+                            <th>핵심 내용</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th rowspan="3">HTML5</th>
+                            <td>2장</td>
+                            <td class="ellipsis">태그·요소·속성, 페이지 기본 구조, 내부·외부 스타일과 스크립트, 검사(F12)로 디버그</td>
+                        </tr>
+                        <tr>
+                            <td>3장</td>
+                            <td class="ellipsis">제목·본문·앵커·글자 모양 태그, 목록, 테이블, 이미지·오디오·비디오</td>
+                        </tr>
+                        <tr>
+                            <td>4장</td>
+                            <td class="ellipsis">form·input·label·select·fieldset, 블록과 인라인, 시맨틱 태그</td>
+                        </tr>
+                        <tr>
+                            <th rowspan="4">CSS3</th>
+                            <td>5장</td>
+                            <td class="ellipsis">전체·태그·아이디·클래스·속성·후손·자손·반응·상태·구조 선택자, 단위</td>
+                        </tr>
+                        <tr>
+                            <td>6장</td>
+                            <td class="ellipsis">박스·가시·배경·글자·위치·유동 속성, 그림자와 그레이디언트</td>
+                        </tr>
+                        <tr>
+                            <td>7장</td>
+                            <td class="ellipsis">수평·중앙 정렬, One True 레이아웃, Flex, absolute·fixed 배치, 글자 생략</td>
+                        </tr>
+                        <tr>
+                            <td>8장</td>
+                            <td class="ellipsis">viewport meta 태그, 미디어 쿼리, 메뉴 위치가 바뀌는 반응형 웹 패턴</td>
+                        </tr>
+                        <tr>
+                            <th rowspan="4">JavaScript</th>
+                            <td>9장</td>
+                            <td class="ellipsis">자료형과 변수, let과 const, 조건문, 반복문, 함수와 콜백, 객체와 메서드</td>
+                        </tr>
+                        <tr>
+                            <td>10장</td>
+                            <td class="ellipsis">문서 객체 선택·조작, window.onload, 인라인·고전 이벤트 모델, 기본 이벤트 제거</td>
+                        </tr>
+                        <tr>
+                            <td>11장</td>
+                            <td class="ellipsis">jQuery: $() 선택, attr·css·text·html, addClass, on(), fadeToggle, animate</td>
+                        </tr>
+                        <tr>
+                            <td>12장</td>
+                            <td class="ellipsis">입력 양식 포커스, 타이머, 문서 객체 생성·추가, 무한 스크롤, 플러그인, 슬라이더</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">표의 글이 길면 <code>text-overflow: ellipsis</code>로 "..." 처리됩니다. 마우스를 올리면 전체가 보여요.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- 11장: animate()로 막대 그래프가 늘어나는 효과 -->
+        <section id="skills" class="block">
+            <h2 class="section_title">기술</h2>
+            <ul class="skill_list" id="skill_list"></ul>
+        </section>
+
+        <!-- 12장: 슬라이더 갤러리 (data- 속성 + animate) -->
+        <section id="likes" class="block">
+            <h2 class="section_title">좋아하는 것</h2>
+            <div data-role="slider" data-height="260">
+                <div class="container">
+                    <article class="item">
+                        <span class="emoji">☕</span>
+                        <h3>홍차 한 잔</h3>
+                        <p>코드를 짤 때는 따뜻한 홍차를 옆에 둬요. 교재에서 홍차 예제를 만들고 나서 더 좋아졌습니다.</p>
+                    </article>
+                    <article class="item">
+                        <span class="emoji">🎧</span>
+                        <h3>음악 들으며 코딩</h3>
+                        <p>잔잔한 음악을 틀어 두면 오래 집중할 수 있어요. 언젠가 audio 태그로 플레이리스트 페이지도 만들어 보고 싶어요.</p>
+                    </article>
+                    <article class="item">
+                        <span class="emoji">🧩</span>
+                        <h3>레이아웃 퍼즐</h3>
+                        <p>원하는 모양이 나올 때까지 float와 position을 맞춰 보는 과정이 퍼즐 같아서 재미있어요.</p>
+                    </article>
+                    <article class="item">
+                        <span class="emoji">🌏</span>
+                        <h3>좋은 웹 사이트 구경</h3>
+                        <p>잘 만든 사이트를 보면 F12를 열어 어떤 태그와 스타일로 만들었는지 뜯어보곤 합니다.</p>
+                    </article>
+                </div>
+                <button type="button" id="left-button" class="slide_button" aria-label="이전">←</button>
+                <button type="button" id="right-button" class="slide_button" aria-label="다음">→</button>
+            </div>
+            <div class="dots" id="dots"></div>
+        </section>
+
+        <!-- 4장: 입력 양식 (fieldset, legend, label, radio, select, optgroup, textarea) -->
+        <section id="guestbook" class="block">
+            <h2 class="section_title">방명록</h2>
+            <form id="guest_form">
+                <fieldset>
+                    <legend>한마디 남겨 주세요</legend>
+                    <table class="form_table">
+                        <tr>
+                            <td><label for="guest_name">이름</label></td>
+                            <td><input id="guest_name" type="text" name="name" placeholder="한글 이름" maxlength="10"></td>
+                        </tr>
+                        <tr>
+                            <td>관계</td>
+                            <td>
+                                <input id="rel_friend" type="radio" name="relation" value="친구" checked>
+                                <label for="rel_friend">친구</label>
+                                <input id="rel_classmate" type="radio" name="relation" value="동기">
+                                <label for="rel_classmate">동기</label>
+                                <input id="rel_visitor" type="radio" name="relation" value="방문자">
+                                <label for="rel_visitor">방문자</label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="guest_topic">주제</label></td>
+                            <td>
+                                <select id="guest_topic">
+                                    <optgroup label="응원">
+                                        <option>화이팅!</option>
+                                        <option>잘 보고 가요</option>
+                                    </optgroup>
+                                    <optgroup label="질문">
+                                        <option>공부 방법이 궁금해요</option>
+                                        <option>같이 공부해요</option>
+                                    </optgroup>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="guest_message">메시지</label></td>
+                            <td><textarea id="guest_message" rows="3" placeholder="자유롭게 남겨 주세요"></textarea></td>
+                        </tr>
+                    </table>
+                    <input type="submit" value="남기기" class="button">
+                    <p class="form_error" id="form_error"></p>
+                </fieldset>
+            </form>
+            <p class="note">방명록은 이 브라우저 화면에만 추가되고 따로 저장되지는 않아요.</p>
+            <ul class="guest_list" id="guest_list"></ul>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="wrap">
+            <p>이 페이지는 HTML5 · CSS3 · JavaScript · jQuery 교재(2~12장)의 내용으로 만들었습니다.</p>
+            <p><a href="#">맨 위로 ↑</a></p>
+        </div>
+    </footer>
+</body>
+</html>

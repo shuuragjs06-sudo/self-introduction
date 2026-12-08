@@ -46,40 +46,6 @@ $(document).ready(function () {
         }
     });
 
-    // ---- 9장: 객체 배열 + for 반복문 / 12장: 문서 객체 생성과 추가 ----
-    const skills = [
-        { name: 'HTML5', level: 85 },
-        { name: 'CSS3', level: 75 },
-        { name: 'JavaScript', level: 60 },
-        { name: 'jQuery', level: 55 },
-        { name: '반응형 웹', level: 65 }
-    ];
-    for (let i = 0; i < skills.length; i++) {
-        const skill = skills[i];
-        $('<li>' +
-            '<div class="skill_name">' + skill.name + '<span>' + skill.level + '%</span></div>' +
-            '<div class="bar_bg"><div class="bar" data-level="' + skill.level + '"></div></div>' +
-          '</li>').appendTo('#skill_list');
-    }
-
-    // 11장: animate() - 기술 섹션이 화면에 보이면 막대가 늘어남
-    let skillsShown = false;
-    const showSkills = function () {
-        if (skillsShown) { return; }
-        const top = $('#skills').offset().top;
-        const bottom = $(window).scrollTop() + $(window).height();
-        if (bottom > top + 80) {
-            skillsShown = true;
-            $('.bar').each(function (index) {
-                $(this).delay(index * 150).animate({
-                    width: $(this).attr('data-level') + '%'
-                }, 800);
-            });
-        }
-    };
-    $(window).scroll(showSkills);
-    showSkills();
-
     // ---- 12장: 슬라이더 갤러리 ----
     const $slider = $('[data-role="slider"]');
     const $container = $slider.find('.container');
@@ -150,48 +116,4 @@ $(document).ready(function () {
     updateButtons();
     // 8장: 화면 크기가 바뀌면 슬라이더 크기도 다시 계산
     $(window).resize(layoutSlider);
-
-    // ---- 11장: 기본 이벤트 제거를 활용한 유효성 검사 ----
-    $('#guest_form').submit(function (event) {
-        // 페이지가 새로 고쳐지지 않도록 기본 이벤트 제거
-        event.preventDefault();
-
-        const name = $.trim($('#guest_name').val());
-        const relation = $('input[name="relation"]:checked').val();
-        const topic = $('#guest_topic').val();
-        const message = $.trim($('#guest_message').val());
-
-        // 한글만 입력했는지 검사 (교재 예제의 정규 표현식)
-        if (name.length === 0 || name.replace(/[가-힣]/g, '').length !== 0) {
-            $('#guest_name').addClass('error').focus();
-            $('#form_error').text('한글 이름을 입력해 주세요.');
-            return;
-        }
-        $('#guest_name').removeClass('error');
-        $('#form_error').text('');
-
-        const now = new Date();
-        const time = (now.getMonth() + 1) + '/' + now.getDate() + ' '
-            + now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
-
-        // 12장: 문서 객체를 생성하고 추가 (text()로 넣어 태그가 실행되지 않게)
-        const $entry = $('<li></li>');
-        $('<span class="time"></span>').text(time).appendTo($entry);
-        $('<span class="who"></span>').text(name).appendTo($entry);
-        $('<span class="tag"></span>').text(relation).appendTo($entry);
-        $('<p></p>').text(topic + (message ? ' — ' + message : '')).appendTo($entry);
-        $entry.hide().prependTo('#guest_list').fadeIn('slow');
-
-        // 입력 양식 비우기
-        $('#guest_name').val('');
-        $('#guest_message').val('');
-    });
-
-    // 입력하는 동안 오류 표시 지우기
-    $('#guest_name').on('keyup', function () {
-        if ($(this).hasClass('error')) {
-            $(this).removeClass('error');
-            $('#form_error').text('');
-        }
-    });
 });

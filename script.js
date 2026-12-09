@@ -4,12 +4,15 @@
 // ============================================
 window.onload = function () {
     // ---- 10장: setInterval로 1초마다 시계 갱신 ----
-    const clock = document.getElementById('clock');
-    const pad = function (n) {
-        return n < 10 ? '0' + n : String(n);
+    let clock = document.getElementById('clock');
+    let pad = function (n) {
+        if (n < 10) {
+            return '0' + n;
+        }
+        return n;
     };
-    const updateClock = function () {
-        const now = new Date();
+    let updateClock = function () {
+        let now = new Date();
         clock.innerHTML = now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate())
             + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
     };
@@ -23,27 +26,21 @@ window.onload = function () {
 // ============================================
 $(document).ready(function () {
     // ---- 12장: 슬라이더 갤러리 ----
-    const $slider = $('[data-role="slider"]');
-    const $container = $slider.find('.container');
-    const $items = $slider.find('.item');
-    const count = $items.length;
-    const height = $slider.attr('data-height');
+    let $slider = $('[data-role="slider"]');
+    let $container = $slider.find('.container');
+    let $items = $slider.find('.item');
+    let count = $items.length;
+    let height = $slider.attr('data-height');
     let width = 0;
     let currentPage = 0;
 
-    // 아래쪽 점(dot) 만들기
-    for (let i = 0; i < count; i++) {
-        $('<span></span>').attr('data-page', i).appendTo('#dots');
-    }
-
-    const updateButtons = function () {
+    let updateButtons = function () {
         $('#left-button').prop('disabled', currentPage === 0);
         $('#right-button').prop('disabled', currentPage === count - 1);
-        $('#dots span').removeClass('active').eq(currentPage).addClass('active');
     };
 
     // 7장 공식: 자손이 absolute면 부모는 relative + overflow: hidden
-    const layoutSlider = function () {
+    let layoutSlider = function () {
         width = $slider.parent().width();
         $slider.css({
             position: 'relative',
@@ -51,7 +48,7 @@ $(document).ready(function () {
             width: width,
             height: height
         });
-        $container.stop().css({
+        $container.css({
             position: 'absolute',
             left: -currentPage * width,
             width: count * width,
@@ -64,8 +61,8 @@ $(document).ready(function () {
         });
     };
 
-    const changePage = function () {
-        $container.stop().animate({
+    let changePage = function () {
+        $container.animate({
             left: -currentPage * width
         }, 500);
         updateButtons();
@@ -82,10 +79,6 @@ $(document).ready(function () {
             currentPage = currentPage + 1;
             changePage();
         }
-    });
-    $('#dots').on('click', 'span', function () {
-        currentPage = Number($(this).attr('data-page'));
-        changePage();
     });
 
     layoutSlider();

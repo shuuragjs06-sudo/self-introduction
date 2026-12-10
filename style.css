@@ -182,26 +182,36 @@ li { list-style: none; }
 .schedule {
     width: 100%;
     text-align: center;
+    font-size: 0.85em;
 }
 .schedule th, .schedule td {
-    padding: 10px 6px;
+    padding: 8px 2px;
     border-radius: 6px;
     background-color: #f6f4ef;
+    line-height: 1.4;
 }
+/* 위쪽 시간 줄 */
 .schedule thead th {
     background-color: #2b3445;
     color: #ffffff;
+    font-weight: normal;
+    width: 7.5%;               /* 12칸 x 7.5% = 90% → 시간 칸 너비를 똑같이 */
 }
-.schedule tbody th {
-    width: 70px;
+.schedule thead th.corner { width: 10%; font-size: 0.85em; }
+/* 왼쪽 요일 칸 */
+.schedule th.day {
     background-color: #fdf1ec;
     color: #b3472d;
-    font-size: 1.1em;
+    font-size: 1.15em;
 }
-/* 요일마다 줄 색을 번갈아 */
-.schedule .even_day td { background-color: #efebe3; }
-/* 알바는 다른 색으로 구분 */
-.schedule .work td { background-color: #d8e2f3; color: #1f2937; font-weight: bold; }
+.schedule th.sat { color: #3b6fb6; background-color: #e3ebf7; }
+.schedule th.sun { color: #c0392b; }
+.schedule td { height: 52px; }
+/* 수업과 알바 칸 */
+.schedule td.lesson { background-color: #fde2c8; color: #4a2a1a; }
+.schedule td.work { background-color: #d8e2f3; color: #1f2937; }
+.schedule td b { font-size: 0.95em; }
+.schedule td span { font-size: 0.8em; color: #6b7280; }
 
 /* ============================================
    12장: 슬라이더 - 크기와 위치는 script.js에서 지정
@@ -276,7 +286,5 @@ li { list-style: none; }
     .item { padding-top: 24px; }
     .item h3 { font-size: 1.15em; }
     .clock { display: none; }
-    .schedule { font-size: 0.85em; }
-    .schedule tbody th { width: 36px; }
-    .schedule td { white-space: nowrap; }   /* 7장: 줄 바꿈 없이 한 줄로 */
+    .schedule { width: 900px; }   /* 표는 넓게 두고 상자 안에서 옆으로 스크롤 */
 }

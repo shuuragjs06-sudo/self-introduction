@@ -94,86 +94,122 @@
             </div>
         </section>
 
-        <!-- 3장: 테이블 태그 (table, thead, tbody, tr, th, td) + rowspan으로 요일 묶기 -->
+        <!-- 3장: 테이블 태그 (table, thead, tbody, tr, th, td) + colspan으로 수업 시간 길이 표시 -->
         <section id="schedule" class="block">
             <h2 class="section_title">스케줄</h2>
             <div class="table_box">
                 <table class="schedule">
                     <thead>
                         <tr>
-                            <th>요일</th>
-                            <th>시간</th>
-                            <th>과목</th>
+                            <th class="corner">요일 / 시간</th>
+                            <th>07시</th>
+                            <th>08시</th>
+                            <th>09시</th>
+                            <th>10시</th>
+                            <th>11시</th>
+                            <th>12시</th>
+                            <th>13시</th>
+                            <th>14시</th>
+                            <th>15시</th>
+                            <th>16시</th>
+                            <th>17시</th>
+                            <th>18시</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <th rowspan="4">월</th>
-                            <td>09:10 ~ 11:00</td>
-                            <td>경제의 이해</td>
+                            <th class="day">월</th>
+                            <td></td>
+                            <td></td>
+                            <td colspan="2" class="lesson"><b>경제의 이해</b><br><span>09:10 ~ 11:00</span></td>
+                            <td colspan="2" class="lesson"><b>기초 글쓰기</b><br><span>11:10 ~ 13:00</span></td>
+                            <td></td>
+                            <td colspan="2" class="lesson"><b>기초 웹프로그래밍</b><br><span>14:00 ~ 16:00</span></td>
+                            <td colspan="2" class="lesson"><b>Python 프로그래밍</b><br><span>16:10 ~ 18:00</span></td>
+                            <td></td>
                         </tr>
                         <tr>
-                            <td>11:10 ~ 13:00</td>
-                            <td>기초 글쓰기</td>
+                            <th class="day">화</th>
+                            <td></td>
+                            <td></td>
+                            <td colspan="2" class="lesson"><b>통계학 입문</b><br><span>09:10 ~ 11:00</span></td>
+                            <td colspan="2" class="lesson"><b>영어2</b><br><span>11:10 ~ 13:00</span></td>
+                            <td></td>
+                            <td colspan="2" class="lesson"><b>Python 프로그래밍</b><br><span>14:00 ~ 16:00</span></td>
+                            <td colspan="2" class="lesson"><b>프로그래밍언어 및 실습</b><br><span>16:10 ~ 18:00</span></td>
+                            <td></td>
                         </tr>
                         <tr>
-                            <td>14:00 ~ 16:00</td>
-                            <td>기초 웹프로그래밍</td>
+                            <th class="day">수</th>
+                            <td></td>
+                            <td></td>
+                            <td class="lesson"><b>기초 글쓰기</b><br><span>09:10<br>~ 10:00</span></td>
+                            <td></td>
+                            <td class="lesson"><b>경제의 이해</b><br><span>11:00<br>~ 12:00</span></td>
+                            <td class="work"><b>알바</b><br><span>12:00<br>~ 13:00</span></td>
+                            <td></td>
+                            <td colspan="2" class="lesson"><b>기초 웹프로그래밍</b><br><span>14:00 ~ 16:00</span></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
                         </tr>
                         <tr>
-                            <td>16:10 ~ 18:00</td>
-                            <td>Python 프로그래밍</td>
-                        </tr>
-                        <tr class="even_day">
-                            <th rowspan="4">화</th>
-                            <td>09:10 ~ 11:00</td>
-                            <td>통계학 입문</td>
-                        </tr>
-                        <tr class="even_day">
-                            <td>11:10 ~ 13:00</td>
-                            <td>영어2</td>
-                        </tr>
-                        <tr class="even_day">
-                            <td>14:00 ~ 16:00</td>
-                            <td>Python 프로그래밍</td>
-                        </tr>
-                        <tr class="even_day">
-                            <td>16:10 ~ 18:00</td>
-                            <td>프로그래밍언어 및 실습</td>
+                            <th class="day">목</th>
+                            <td colspan="2" class="work"><b>알바</b><br><span>07:30 ~ 09:00</span></td>
+                            <td></td>
+                            <td></td>
+                            <td class="lesson"><b>통계학 입문</b><br><span>11:10<br>~ 12:00</span></td>
+                            <td></td>
+                            <td></td>
+                            <td colspan="2" class="lesson"><b>프로그래밍언어 및 실습</b><br><span>14:00 ~ 16:00</span></td>
+                            <td></td>
+                            <td></td>
+                            <td class="work"><b>알바</b><br><span>18:00<br>~ 19:00</span></td>
                         </tr>
                         <tr>
-                            <th rowspan="4">수</th>
-                            <td>09:10 ~ 10:00</td>
-                            <td>기초 글쓰기</td>
+                            <th class="day">금</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
                         </tr>
                         <tr>
-                            <td>11:00 ~ 12:00</td>
-                            <td>경제의 이해</td>
-                        </tr>
-                        <tr class="work">
-                            <td>12:00 ~ 13:00</td>
-                            <td>알바</td>
+                            <th class="day sat">토</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
                         </tr>
                         <tr>
-                            <td>14:00 ~ 16:00</td>
-                            <td>기초 웹프로그래밍</td>
-                        </tr>
-                        <tr class="even_day work">
-                            <th rowspan="4">목</th>
-                            <td>07:30 ~ 09:00</td>
-                            <td>알바</td>
-                        </tr>
-                        <tr class="even_day">
-                            <td>11:10 ~ 12:00</td>
-                            <td>통계학 입문</td>
-                        </tr>
-                        <tr class="even_day">
-                            <td>14:00 ~ 16:00</td>
-                            <td>프로그래밍언어 및 실습</td>
-                        </tr>
-                        <tr class="even_day work">
-                            <td>18:00 ~ 19:00</td>
-                            <td>알바</td>
+                            <th class="day sun">일</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
                         </tr>
                     </tbody>
                 </table>

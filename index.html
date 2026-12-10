@@ -17,16 +17,24 @@
     <div class="top_bar">
         <div class="wrap">
             <a href="#" class="logo">JH.</a>
-            <a href="mailto:shuuragjs06@gmail.com" class="email">✉ shuuragjs06@gmail.com</a>
             <span id="clock" class="clock"></span>
         </div>
     </div>
 
     <!-- 4장: 시맨틱 태그 header / nav / section / article / footer -->
+    <!-- 6장 공식: 부모(profile_card)는 relative, 사진(avatar)은 absolute로 배너에 걸치게 -->
     <header id="header">
         <div class="wrap">
-            <div class="avatar">주헌</div>
-            <p class="lead">세상에 도움이 되는 기술을 만들고 싶습니다.</p>
+            <div class="profile_card">
+                <div class="cover"></div>
+                <!-- 3장: 이미지 태그 -->
+                <img src="images/profile.png" alt="이주헌 프로필 사진" class="avatar">
+                <div class="info">
+                    <h1 class="name">Jooheon Lee</h1>
+                    <p class="lead">세상에 도움이 되는 기술을 만들고 싶습니다.</p>
+                    <a href="mailto:shuuragjs06@gmail.com" class="email">✉ shuuragjs06@gmail.com</a>
+                </div>
+            </div>
         </div>
     </header>
 

@@ -38,6 +38,7 @@
                 <li><a href="#education">학력</a></li>
                 <li><a href="#learned">배운 것</a></li>
                 <li><a href="#activities">활동</a></li>
+                <li><a href="#schedule">스케줄</a></li>
                 <li><a href="#likes">취미</a></li>
             </ul>
         </div>
@@ -90,6 +91,92 @@
                     <span class="lang">Python 프로젝트</span>
                     <h3>퀸-맥클러스키(Quine-McCluskey) 알고리즘</h3>
                 </article>
+            </div>
+        </section>
+
+        <!-- 3장: 테이블 태그 (table, thead, tbody, tr, th, td) + rowspan으로 요일 묶기 -->
+        <section id="schedule" class="block">
+            <h2 class="section_title">스케줄</h2>
+            <div class="table_box">
+                <table class="schedule">
+                    <thead>
+                        <tr>
+                            <th>요일</th>
+                            <th>시간</th>
+                            <th>과목</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th rowspan="4">월</th>
+                            <td>09:10 ~ 11:00</td>
+                            <td>경제의 이해</td>
+                        </tr>
+                        <tr>
+                            <td>11:10 ~ 13:00</td>
+                            <td>기초 글쓰기</td>
+                        </tr>
+                        <tr>
+                            <td>14:00 ~ 16:00</td>
+                            <td>기초 웹프로그래밍</td>
+                        </tr>
+                        <tr>
+                            <td>16:10 ~ 18:00</td>
+                            <td>Python 프로그래밍</td>
+                        </tr>
+                        <tr class="even_day">
+                            <th rowspan="4">화</th>
+                            <td>09:10 ~ 11:00</td>
+                            <td>통계학 입문</td>
+                        </tr>
+                        <tr class="even_day">
+                            <td>11:10 ~ 13:00</td>
+                            <td>영어2</td>
+                        </tr>
+                        <tr class="even_day">
+                            <td>14:00 ~ 16:00</td>
+                            <td>Python 프로그래밍</td>
+                        </tr>
+                        <tr class="even_day">
+                            <td>16:10 ~ 18:00</td>
+                            <td>프로그래밍언어 및 실습</td>
+                        </tr>
+                        <tr>
+                            <th rowspan="4">수</th>
+                            <td>09:10 ~ 10:00</td>
+                            <td>기초 글쓰기</td>
+                        </tr>
+                        <tr>
+                            <td>11:00 ~ 12:00</td>
+                            <td>경제의 이해</td>
+                        </tr>
+                        <tr class="work">
+                            <td>12:00 ~ 13:00</td>
+                            <td>알바</td>
+                        </tr>
+                        <tr>
+                            <td>14:00 ~ 16:00</td>
+                            <td>기초 웹프로그래밍</td>
+                        </tr>
+                        <tr class="even_day work">
+                            <th rowspan="4">목</th>
+                            <td>07:30 ~ 09:00</td>
+                            <td>알바</td>
+                        </tr>
+                        <tr class="even_day">
+                            <td>11:10 ~ 12:00</td>
+                            <td>통계학 입문</td>
+                        </tr>
+                        <tr class="even_day">
+                            <td>14:00 ~ 16:00</td>
+                            <td>프로그래밍언어 및 실습</td>
+                        </tr>
+                        <tr class="even_day work">
+                            <td>18:00 ~ 19:00</td>
+                            <td>알바</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 

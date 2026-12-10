@@ -176,6 +176,34 @@ li { list-style: none; }
 .card h3 { font-size: 1.15em; line-height: 1.5; }
 
 /* ============================================
+   스케줄 - 3장: 테이블 태그 / 5장: 구조 선택자
+   ============================================ */
+.table_box { overflow-x: auto; }   /* 좁은 화면에서는 표만 옆으로 스크롤 */
+.schedule {
+    width: 100%;
+    text-align: center;
+}
+.schedule th, .schedule td {
+    padding: 10px 6px;
+    border-radius: 6px;
+    background-color: #f6f4ef;
+}
+.schedule thead th {
+    background-color: #2b3445;
+    color: #ffffff;
+}
+.schedule tbody th {
+    width: 70px;
+    background-color: #fdf1ec;
+    color: #b3472d;
+    font-size: 1.1em;
+}
+/* 요일마다 줄 색을 번갈아 */
+.schedule .even_day td { background-color: #efebe3; }
+/* 알바는 다른 색으로 구분 */
+.schedule .work td { background-color: #d8e2f3; color: #1f2937; font-weight: bold; }
+
+/* ============================================
    12장: 슬라이더 - 크기와 위치는 script.js에서 지정
    ============================================ */
 [data-role="slider"] { border-radius: 14px; }
@@ -248,4 +276,7 @@ li { list-style: none; }
     .item { padding-top: 24px; }
     .item h3 { font-size: 1.15em; }
     .clock { display: none; }
+    .schedule { font-size: 0.85em; }
+    .schedule tbody th { width: 36px; }
+    .schedule td { white-space: nowrap; }   /* 7장: 줄 바꿈 없이 한 줄로 */
 }

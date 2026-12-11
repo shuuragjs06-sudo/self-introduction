@@ -104,11 +104,18 @@ li { list-style: none; }
    공통 섹션 - 6장: 둥근 테두리, 그림자
    ============================================ */
 .block {
+    position: relative;      /* 6장 공식: 자손(anchor)이 absolute → 부모는 relative */
     background: #ffffff;
     margin: 30px 0;
     padding: 30px;
     border-radius: 16px;
     box-shadow: 0 4px 14px #e5e0d5;
+}
+/* 메뉴로 이동할 때 도착 지점을 섹션보다 80px 위에 두어
+   고정 바(56px)에 제목이 가려지지 않게 함 */
+.anchor {
+    position: absolute;
+    top: -80px;
 }
 .section_title {
     font-size: 1.5em;
